@@ -1,0 +1,18 @@
+name: Sync with upstream
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync main with Adam-Ahmed1/restaurant-planning-system
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh repo sync "$GITHUB_REPOSITORY" --source Adam-Ahmed1/restaurant-planning-system --branch main
